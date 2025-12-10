@@ -1,0 +1,970 @@
+Grammar
+
+    0 $accept: S $end
+
+    1 S: PROGRAM ACCOP CODEINS ACCEN
+
+    2 CODEINS: CODEINS CODE
+    3        | /* empty */
+
+    4 CODE: DEC
+    5     | INST_IF
+    6     | INST_REPEAT
+    7     | FCT
+    8     | AFFICHAGE
+
+    9 DEC: LET idf AFF KEYWORDS EQ EXP SEMICOLON
+
+   10 EXP: exp
+   11    | EXP ADD exp
+   12    | EXP SUB exp
+
+   13 exp: r
+   14    | exp MUL r
+   15    | r VER r
+
+   16 r: idf
+   17  | cst
+   18  | number
+   19  | idf PAROP EXP PAREN
+   20  | PAROP EXP PAREN
+
+   21 INST_IF: IF PAROP COND PAREN ACCOP CODE ACCEN
+   22        | IF PAROP COND PAREN ACCOP CODE ACCEN ELSE ACCOP CODE ACCEN
+
+   23 INST_REPEAT: REPEAT idf FROM cst TO cst ACCOP CODE ACCEN
+
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+
+   25 params: in
+   26       | params VER in
+
+   27 in: idf AFF KEYWORDS
+
+   28 AFFICHAGE: PRINT st SEMICOLON
+   29          | PRINT idf SEMICOLON
+   30          | PRINT number SEMICOLON
+
+   31 COND: EXP op exp
+
+   32 op: SUP
+   33   | INF
+   34   | SUPEG
+   35   | INFEG
+   36   | EQ
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256)
+PROGRAM (258) 1
+LET (259) 9
+PRINT (260) 28 29 30
+IF (261) 21 22
+ELSE (262) 22
+REPEAT (263) 23
+FROM (264) 23
+TO (265) 23
+RETURN (266) 24
+FUNCT (267) 24
+KEYWORDS (268) 9 24 27
+SUP (269) 32
+INF (270) 33
+SUPEG (271) 34
+INFEG (272) 35
+EQ (273) 9 36
+AFF (274) 9 24 27
+SEMICOLON (275) 9 24 28 29 30
+ACCOP (276) 1 21 22 23 24
+ACCEN (277) 1 21 22 23 24
+PAROP (278) 19 20 21 22 24
+PAREN (279) 19 20 21 22 24
+MUL (280) 14
+ADD (281) 11
+SUB (282) 12
+st (283) 28
+number (284) 18 30
+cst (285) 17 23
+idf (286) 9 16 19 23 24 27 29
+VER (287) 15 26
+
+
+Nonterminals, with rules where they appear
+
+$accept (33)
+    on left: 0
+S (34)
+    on left: 1, on right: 0
+CODEINS (35)
+    on left: 2 3, on right: 1 2 24
+CODE (36)
+    on left: 4 5 6 7 8, on right: 2 21 22 23
+DEC (37)
+    on left: 9, on right: 4
+EXP (38)
+    on left: 10 11 12, on right: 9 11 12 19 20 24 31
+exp (39)
+    on left: 13 14 15, on right: 10 11 12 14 31
+r (40)
+    on left: 16 17 18 19 20, on right: 13 14 15
+INST_IF (41)
+    on left: 21 22, on right: 5
+INST_REPEAT (42)
+    on left: 23, on right: 6
+FCT (43)
+    on left: 24, on right: 7
+params (44)
+    on left: 25 26, on right: 24 26
+in (45)
+    on left: 27, on right: 25 26
+AFFICHAGE (46)
+    on left: 28 29 30, on right: 8
+COND (47)
+    on left: 31, on right: 21 22
+op (48)
+    on left: 32 33 34 35 36, on right: 31
+
+
+state 0
+
+    0 $accept: . S $end
+
+    PROGRAM  shift, and go to state 1
+
+    S  go to state 2
+
+
+state 1
+
+    1 S: PROGRAM . ACCOP CODEINS ACCEN
+
+    ACCOP  shift, and go to state 3
+
+
+state 2
+
+    0 $accept: S . $end
+
+    $end  shift, and go to state 4
+
+
+state 3
+
+    1 S: PROGRAM ACCOP . CODEINS ACCEN
+
+    $default  reduce using rule 3 (CODEINS)
+
+    CODEINS  go to state 5
+
+
+state 4
+
+    0 $accept: S $end .
+
+    $default  accept
+
+
+state 5
+
+    1 S: PROGRAM ACCOP CODEINS . ACCEN
+    2 CODEINS: CODEINS . CODE
+
+    LET     shift, and go to state 6
+    PRINT   shift, and go to state 7
+    IF      shift, and go to state 8
+    REPEAT  shift, and go to state 9
+    FUNCT   shift, and go to state 10
+    ACCEN   shift, and go to state 11
+
+    CODE         go to state 12
+    DEC          go to state 13
+    INST_IF      go to state 14
+    INST_REPEAT  go to state 15
+    FCT          go to state 16
+    AFFICHAGE    go to state 17
+
+
+state 6
+
+    9 DEC: LET . idf AFF KEYWORDS EQ EXP SEMICOLON
+
+    idf  shift, and go to state 18
+
+
+state 7
+
+   28 AFFICHAGE: PRINT . st SEMICOLON
+   29          | PRINT . idf SEMICOLON
+   30          | PRINT . number SEMICOLON
+
+    st      shift, and go to state 19
+    number  shift, and go to state 20
+    idf     shift, and go to state 21
+
+
+state 8
+
+   21 INST_IF: IF . PAROP COND PAREN ACCOP CODE ACCEN
+   22        | IF . PAROP COND PAREN ACCOP CODE ACCEN ELSE ACCOP CODE ACCEN
+
+    PAROP  shift, and go to state 22
+
+
+state 9
+
+   23 INST_REPEAT: REPEAT . idf FROM cst TO cst ACCOP CODE ACCEN
+
+    idf  shift, and go to state 23
+
+
+state 10
+
+   24 FCT: FUNCT . idf PAROP params PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+
+    idf  shift, and go to state 24
+
+
+state 11
+
+    1 S: PROGRAM ACCOP CODEINS ACCEN .
+
+    $default  reduce using rule 1 (S)
+
+
+state 12
+
+    2 CODEINS: CODEINS CODE .
+
+    $default  reduce using rule 2 (CODEINS)
+
+
+state 13
+
+    4 CODE: DEC .
+
+    $default  reduce using rule 4 (CODE)
+
+
+state 14
+
+    5 CODE: INST_IF .
+
+    $default  reduce using rule 5 (CODE)
+
+
+state 15
+
+    6 CODE: INST_REPEAT .
+
+    $default  reduce using rule 6 (CODE)
+
+
+state 16
+
+    7 CODE: FCT .
+
+    $default  reduce using rule 7 (CODE)
+
+
+state 17
+
+    8 CODE: AFFICHAGE .
+
+    $default  reduce using rule 8 (CODE)
+
+
+state 18
+
+    9 DEC: LET idf . AFF KEYWORDS EQ EXP SEMICOLON
+
+    AFF  shift, and go to state 25
+
+
+state 19
+
+   28 AFFICHAGE: PRINT st . SEMICOLON
+
+    SEMICOLON  shift, and go to state 26
+
+
+state 20
+
+   30 AFFICHAGE: PRINT number . SEMICOLON
+
+    SEMICOLON  shift, and go to state 27
+
+
+state 21
+
+   29 AFFICHAGE: PRINT idf . SEMICOLON
+
+    SEMICOLON  shift, and go to state 28
+
+
+state 22
+
+   21 INST_IF: IF PAROP . COND PAREN ACCOP CODE ACCEN
+   22        | IF PAROP . COND PAREN ACCOP CODE ACCEN ELSE ACCOP CODE ACCEN
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    EXP   go to state 33
+    exp   go to state 34
+    r     go to state 35
+    COND  go to state 36
+
+
+state 23
+
+   23 INST_REPEAT: REPEAT idf . FROM cst TO cst ACCOP CODE ACCEN
+
+    FROM  shift, and go to state 37
+
+
+state 24
+
+   24 FCT: FUNCT idf . PAROP params PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+
+    PAROP  shift, and go to state 38
+
+
+state 25
+
+    9 DEC: LET idf AFF . KEYWORDS EQ EXP SEMICOLON
+
+    KEYWORDS  shift, and go to state 39
+
+
+state 26
+
+   28 AFFICHAGE: PRINT st SEMICOLON .
+
+    $default  reduce using rule 28 (AFFICHAGE)
+
+
+state 27
+
+   30 AFFICHAGE: PRINT number SEMICOLON .
+
+    $default  reduce using rule 30 (AFFICHAGE)
+
+
+state 28
+
+   29 AFFICHAGE: PRINT idf SEMICOLON .
+
+    $default  reduce using rule 29 (AFFICHAGE)
+
+
+state 29
+
+   20 r: PAROP . EXP PAREN
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    EXP  go to state 40
+    exp  go to state 34
+    r    go to state 35
+
+
+state 30
+
+   18 r: number .
+
+    $default  reduce using rule 18 (r)
+
+
+state 31
+
+   17 r: cst .
+
+    $default  reduce using rule 17 (r)
+
+
+state 32
+
+   16 r: idf .
+   19  | idf . PAROP EXP PAREN
+
+    PAROP  shift, and go to state 41
+
+    $default  reduce using rule 16 (r)
+
+
+state 33
+
+   11 EXP: EXP . ADD exp
+   12    | EXP . SUB exp
+   31 COND: EXP . op exp
+
+    SUP    shift, and go to state 42
+    INF    shift, and go to state 43
+    SUPEG  shift, and go to state 44
+    INFEG  shift, and go to state 45
+    EQ     shift, and go to state 46
+    ADD    shift, and go to state 47
+    SUB    shift, and go to state 48
+
+    op  go to state 49
+
+
+state 34
+
+   10 EXP: exp .
+   14 exp: exp . MUL r
+
+    MUL  shift, and go to state 50
+
+    $default  reduce using rule 10 (EXP)
+
+
+state 35
+
+   13 exp: r .
+   15    | r . VER r
+
+    VER  shift, and go to state 51
+
+    $default  reduce using rule 13 (exp)
+
+
+state 36
+
+   21 INST_IF: IF PAROP COND . PAREN ACCOP CODE ACCEN
+   22        | IF PAROP COND . PAREN ACCOP CODE ACCEN ELSE ACCOP CODE ACCEN
+
+    PAREN  shift, and go to state 52
+
+
+state 37
+
+   23 INST_REPEAT: REPEAT idf FROM . cst TO cst ACCOP CODE ACCEN
+
+    cst  shift, and go to state 53
+
+
+state 38
+
+   24 FCT: FUNCT idf PAROP . params PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+
+    idf  shift, and go to state 54
+
+    params  go to state 55
+    in      go to state 56
+
+
+state 39
+
+    9 DEC: LET idf AFF KEYWORDS . EQ EXP SEMICOLON
+
+    EQ  shift, and go to state 57
+
+
+state 40
+
+   11 EXP: EXP . ADD exp
+   12    | EXP . SUB exp
+   20 r: PAROP EXP . PAREN
+
+    PAREN  shift, and go to state 58
+    ADD    shift, and go to state 47
+    SUB    shift, and go to state 48
+
+
+state 41
+
+   19 r: idf PAROP . EXP PAREN
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    EXP  go to state 59
+    exp  go to state 34
+    r    go to state 35
+
+
+state 42
+
+   32 op: SUP .
+
+    $default  reduce using rule 32 (op)
+
+
+state 43
+
+   33 op: INF .
+
+    $default  reduce using rule 33 (op)
+
+
+state 44
+
+   34 op: SUPEG .
+
+    $default  reduce using rule 34 (op)
+
+
+state 45
+
+   35 op: INFEG .
+
+    $default  reduce using rule 35 (op)
+
+
+state 46
+
+   36 op: EQ .
+
+    $default  reduce using rule 36 (op)
+
+
+state 47
+
+   11 EXP: EXP ADD . exp
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    exp  go to state 60
+    r    go to state 35
+
+
+state 48
+
+   12 EXP: EXP SUB . exp
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    exp  go to state 61
+    r    go to state 35
+
+
+state 49
+
+   31 COND: EXP op . exp
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    exp  go to state 62
+    r    go to state 35
+
+
+state 50
+
+   14 exp: exp MUL . r
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    r  go to state 63
+
+
+state 51
+
+   15 exp: r VER . r
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    r  go to state 64
+
+
+state 52
+
+   21 INST_IF: IF PAROP COND PAREN . ACCOP CODE ACCEN
+   22        | IF PAROP COND PAREN . ACCOP CODE ACCEN ELSE ACCOP CODE ACCEN
+
+    ACCOP  shift, and go to state 65
+
+
+state 53
+
+   23 INST_REPEAT: REPEAT idf FROM cst . TO cst ACCOP CODE ACCEN
+
+    TO  shift, and go to state 66
+
+
+state 54
+
+   27 in: idf . AFF KEYWORDS
+
+    AFF  shift, and go to state 67
+
+
+state 55
+
+   24 FCT: FUNCT idf PAROP params . PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+   26 params: params . VER in
+
+    PAREN  shift, and go to state 68
+    VER    shift, and go to state 69
+
+
+state 56
+
+   25 params: in .
+
+    $default  reduce using rule 25 (params)
+
+
+state 57
+
+    9 DEC: LET idf AFF KEYWORDS EQ . EXP SEMICOLON
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    EXP  go to state 70
+    exp  go to state 34
+    r    go to state 35
+
+
+state 58
+
+   20 r: PAROP EXP PAREN .
+
+    $default  reduce using rule 20 (r)
+
+
+state 59
+
+   11 EXP: EXP . ADD exp
+   12    | EXP . SUB exp
+   19 r: idf PAROP EXP . PAREN
+
+    PAREN  shift, and go to state 71
+    ADD    shift, and go to state 47
+    SUB    shift, and go to state 48
+
+
+state 60
+
+   11 EXP: EXP ADD exp .
+   14 exp: exp . MUL r
+
+    MUL  shift, and go to state 50
+
+    $default  reduce using rule 11 (EXP)
+
+
+state 61
+
+   12 EXP: EXP SUB exp .
+   14 exp: exp . MUL r
+
+    MUL  shift, and go to state 50
+
+    $default  reduce using rule 12 (EXP)
+
+
+state 62
+
+   14 exp: exp . MUL r
+   31 COND: EXP op exp .
+
+    MUL  shift, and go to state 50
+
+    $default  reduce using rule 31 (COND)
+
+
+state 63
+
+   14 exp: exp MUL r .
+
+    $default  reduce using rule 14 (exp)
+
+
+state 64
+
+   15 exp: r VER r .
+
+    $default  reduce using rule 15 (exp)
+
+
+state 65
+
+   21 INST_IF: IF PAROP COND PAREN ACCOP . CODE ACCEN
+   22        | IF PAROP COND PAREN ACCOP . CODE ACCEN ELSE ACCOP CODE ACCEN
+
+    LET     shift, and go to state 6
+    PRINT   shift, and go to state 7
+    IF      shift, and go to state 8
+    REPEAT  shift, and go to state 9
+    FUNCT   shift, and go to state 10
+
+    CODE         go to state 72
+    DEC          go to state 13
+    INST_IF      go to state 14
+    INST_REPEAT  go to state 15
+    FCT          go to state 16
+    AFFICHAGE    go to state 17
+
+
+state 66
+
+   23 INST_REPEAT: REPEAT idf FROM cst TO . cst ACCOP CODE ACCEN
+
+    cst  shift, and go to state 73
+
+
+state 67
+
+   27 in: idf AFF . KEYWORDS
+
+    KEYWORDS  shift, and go to state 74
+
+
+state 68
+
+   24 FCT: FUNCT idf PAROP params PAREN . AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+
+    AFF  shift, and go to state 75
+
+
+state 69
+
+   26 params: params VER . in
+
+    idf  shift, and go to state 54
+
+    in  go to state 76
+
+
+state 70
+
+    9 DEC: LET idf AFF KEYWORDS EQ EXP . SEMICOLON
+   11 EXP: EXP . ADD exp
+   12    | EXP . SUB exp
+
+    SEMICOLON  shift, and go to state 77
+    ADD        shift, and go to state 47
+    SUB        shift, and go to state 48
+
+
+state 71
+
+   19 r: idf PAROP EXP PAREN .
+
+    $default  reduce using rule 19 (r)
+
+
+state 72
+
+   21 INST_IF: IF PAROP COND PAREN ACCOP CODE . ACCEN
+   22        | IF PAROP COND PAREN ACCOP CODE . ACCEN ELSE ACCOP CODE ACCEN
+
+    ACCEN  shift, and go to state 78
+
+
+state 73
+
+   23 INST_REPEAT: REPEAT idf FROM cst TO cst . ACCOP CODE ACCEN
+
+    ACCOP  shift, and go to state 79
+
+
+state 74
+
+   27 in: idf AFF KEYWORDS .
+
+    $default  reduce using rule 27 (in)
+
+
+state 75
+
+   24 FCT: FUNCT idf PAROP params PAREN AFF . KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+
+    KEYWORDS  shift, and go to state 80
+
+
+state 76
+
+   26 params: params VER in .
+
+    $default  reduce using rule 26 (params)
+
+
+state 77
+
+    9 DEC: LET idf AFF KEYWORDS EQ EXP SEMICOLON .
+
+    $default  reduce using rule 9 (DEC)
+
+
+state 78
+
+   21 INST_IF: IF PAROP COND PAREN ACCOP CODE ACCEN .
+   22        | IF PAROP COND PAREN ACCOP CODE ACCEN . ELSE ACCOP CODE ACCEN
+
+    ELSE  shift, and go to state 81
+
+    $default  reduce using rule 21 (INST_IF)
+
+
+state 79
+
+   23 INST_REPEAT: REPEAT idf FROM cst TO cst ACCOP . CODE ACCEN
+
+    LET     shift, and go to state 6
+    PRINT   shift, and go to state 7
+    IF      shift, and go to state 8
+    REPEAT  shift, and go to state 9
+    FUNCT   shift, and go to state 10
+
+    CODE         go to state 82
+    DEC          go to state 13
+    INST_IF      go to state 14
+    INST_REPEAT  go to state 15
+    FCT          go to state 16
+    AFFICHAGE    go to state 17
+
+
+state 80
+
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS . ACCOP CODEINS RETURN EXP SEMICOLON ACCEN
+
+    ACCOP  shift, and go to state 83
+
+
+state 81
+
+   22 INST_IF: IF PAROP COND PAREN ACCOP CODE ACCEN ELSE . ACCOP CODE ACCEN
+
+    ACCOP  shift, and go to state 84
+
+
+state 82
+
+   23 INST_REPEAT: REPEAT idf FROM cst TO cst ACCOP CODE . ACCEN
+
+    ACCEN  shift, and go to state 85
+
+
+state 83
+
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS ACCOP . CODEINS RETURN EXP SEMICOLON ACCEN
+
+    $default  reduce using rule 3 (CODEINS)
+
+    CODEINS  go to state 86
+
+
+state 84
+
+   22 INST_IF: IF PAROP COND PAREN ACCOP CODE ACCEN ELSE ACCOP . CODE ACCEN
+
+    LET     shift, and go to state 6
+    PRINT   shift, and go to state 7
+    IF      shift, and go to state 8
+    REPEAT  shift, and go to state 9
+    FUNCT   shift, and go to state 10
+
+    CODE         go to state 87
+    DEC          go to state 13
+    INST_IF      go to state 14
+    INST_REPEAT  go to state 15
+    FCT          go to state 16
+    AFFICHAGE    go to state 17
+
+
+state 85
+
+   23 INST_REPEAT: REPEAT idf FROM cst TO cst ACCOP CODE ACCEN .
+
+    $default  reduce using rule 23 (INST_REPEAT)
+
+
+state 86
+
+    2 CODEINS: CODEINS . CODE
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS ACCOP CODEINS . RETURN EXP SEMICOLON ACCEN
+
+    LET     shift, and go to state 6
+    PRINT   shift, and go to state 7
+    IF      shift, and go to state 8
+    REPEAT  shift, and go to state 9
+    RETURN  shift, and go to state 88
+    FUNCT   shift, and go to state 10
+
+    CODE         go to state 12
+    DEC          go to state 13
+    INST_IF      go to state 14
+    INST_REPEAT  go to state 15
+    FCT          go to state 16
+    AFFICHAGE    go to state 17
+
+
+state 87
+
+   22 INST_IF: IF PAROP COND PAREN ACCOP CODE ACCEN ELSE ACCOP CODE . ACCEN
+
+    ACCEN  shift, and go to state 89
+
+
+state 88
+
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS ACCOP CODEINS RETURN . EXP SEMICOLON ACCEN
+
+    PAROP   shift, and go to state 29
+    number  shift, and go to state 30
+    cst     shift, and go to state 31
+    idf     shift, and go to state 32
+
+    EXP  go to state 90
+    exp  go to state 34
+    r    go to state 35
+
+
+state 89
+
+   22 INST_IF: IF PAROP COND PAREN ACCOP CODE ACCEN ELSE ACCOP CODE ACCEN .
+
+    $default  reduce using rule 22 (INST_IF)
+
+
+state 90
+
+   11 EXP: EXP . ADD exp
+   12    | EXP . SUB exp
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP . SEMICOLON ACCEN
+
+    SEMICOLON  shift, and go to state 91
+    ADD        shift, and go to state 47
+    SUB        shift, and go to state 48
+
+
+state 91
+
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON . ACCEN
+
+    ACCEN  shift, and go to state 92
+
+
+state 92
+
+   24 FCT: FUNCT idf PAROP params PAREN AFF KEYWORDS ACCOP CODEINS RETURN EXP SEMICOLON ACCEN .
+
+    $default  reduce using rule 24 (FCT)

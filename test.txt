@@ -1,0 +1,36 @@
+program {
+
+    // Déclaration de variables
+    let a : number = 15;
+    let b : number = 7;
+
+    // Affichage simple
+    print "Hello from SerineLang!";
+
+    // Opération arithmétique
+    let c : number = a * 2 + b - 3;
+
+    // Condition
+    if (c > 20) {
+        print "c is bigger than 20";
+    } else {
+        print "c is not bigger than 20";
+    }
+    // Boucle 
+    repeat i from 1 to 5 {
+        print i;
+    }
+
+    // Fonction
+    func sum(x : number, y : number) : number {
+        return x + y;
+    }
+
+    let d : number = sum(a, c);
+
+    print "Final result:";
+    print d;
+}
+
+
+
